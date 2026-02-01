@@ -1,0 +1,153 @@
+const root = document.getElementById('root');
+
+// ---------------- DATA ----------------
+const profileData = {
+    name: "Ashish Nawani",
+    role: "JavaScript Learner",
+    aboutLong:
+        "I'm a student on a mission to master the art of JavaScript. I love building things that live on the web, focusing on clean code and interactive user experiences. Currently exploring the world of web development from Ajmer, Rajasthan. I believe that consistent practice is the only way to master coding.",
+
+    education: [
+        { school: "All Saints Sr. Sec. School", years: "2008 – 2024" },
+        { school: "Dezyne Ecole College", years: "2024 – 2027" }
+    ],
+
+    experience: [
+        "Built responsive websites using HTML, CSS & JavaScript",
+        "Implemented DOM manipulation and event handling",
+        "Created interactive UI components and forms",
+        "Practiced GitHub version control"
+    ]
+};
+
+let isDark = false;
+
+// ---------------- STYLES ----------------
+const injectStyles = () => {
+    const styleTag = document.createElement('style');
+    styleTag.innerHTML = `
+        body {
+            margin: 0;
+            font-family: Georgia, serif;
+            background: #f5f1e6;
+            color: #2c2c2c;
+        }
+
+        section {
+            padding: 80px 10%;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 40px;
+            margin-bottom: 25px;
+        }
+
+        .about-text {
+            max-width: 900px;
+            margin: auto;
+            font-size: 20px;
+            line-height: 1.8;
+        }
+
+        /* ---- ABOUT BOXES ---- */
+        .about-boxes {
+            display: flex;
+            gap: 40px;
+            margin-top: 60px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .about-box {
+            background: #d4c3a3;
+            color: #4a0404;
+            padding: 40px 35px;
+            border-radius: 22px;
+            width: 420px;
+            text-align: left;
+        }
+
+        .about-box h3 {
+            font-size: 28px;
+            margin-bottom: 25px;
+        }
+
+        .about-box h3 span {
+            color: #8b0000;
+        }
+
+        .about-box p {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .about-box ul {
+            padding-left: 20px;
+        }
+
+        .about-box li {
+            font-size: 18px;
+            margin-bottom: 14px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 900px) {
+            .about-box {
+                width: 100%;
+            }
+        }
+    `;
+    document.head.appendChild(styleTag);
+};
+
+// ---------------- ABOUT SECTION ----------------
+const renderAbout = () => {
+    const aboutSection = document.createElement('section');
+    aboutSection.id = "about";
+
+    aboutSection.innerHTML = `
+        <h2>About Me</h2>
+        <p class="about-text">${profileData.aboutLong}</p>
+    `;
+
+    // ----- BOX CONTAINER -----
+    const aboutBoxes = document.createElement('div');
+    aboutBoxes.className = "about-boxes";
+
+    // ----- EDUCATION BOX -----
+    const eduBox = document.createElement('div');
+    eduBox.className = "about-box";
+    eduBox.innerHTML = `
+        <h3>Formal <span>Education</span></h3>
+        ${profileData.education
+            .map(
+                e => `
+            <p>
+                <strong>${e.school}</strong><br>
+                ${e.years}
+            </p>`
+            )
+            .join("")}
+    `;
+
+    // ----- EXPERIENCE BOX -----
+    const expBox = document.createElement('div');
+    expBox.className = "about-box";
+    expBox.innerHTML = `
+        <h3>Hands-On <span>Experience</span></h3>
+        <ul>
+            ${profileData.experience.map(item => `<li>${item}</li>`).join("")}
+        </ul>
+    `;
+
+    aboutBoxes.appendChild(eduBox);
+    aboutBoxes.appendChild(expBox);
+
+    aboutSection.appendChild(aboutBoxes);
+    root.appendChild(aboutSection);
+};
+
+// ---------------- INIT ----------------
+injectStyles();
+renderAbout();
